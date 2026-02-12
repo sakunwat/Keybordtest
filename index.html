@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Saku KeyTest - ทดสอบคีย์บอร์ด</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="main-wrapper">
+        <header class="header">
+            <div class="header-content">
+                <h1 class="title">⌨️ Saku KeyTest</h1>
+                <p class="subtitle">ตรวจสอบสุขภาพคีย์บอร์ดและเมาส์ของคุณ</p>
+            </div>
+            <div class="status-pill" id="connectionStatus">
+                <span class="status-dot"></span> พร้อมใช้งาน
+            </div>
+        </header>
+
+        <div class="dashboard">
+            <section class="panel stats-panel">
+                <div class="stat-item">
+                    <span class="stat-label">การกดทั้งหมด</span>
+                    <span class="stat-value" id="totalPressed">0</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">ทดสอบแล้ว</span>
+                    <span class="stat-value"><span id="totalTested">0</span><span class="stat-unit">keys</span></span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">ความสมบูรณ์</span>
+                    <span class="stat-value" id="percentage">0%</span>
+                </div>
+            </section>
+
+            <section class="panel controls-panel">
+                <div class="control-group">
+                    <label class="toggle-label">
+                        <span>โหมดจับปุ่มเบิ้ล (Chatter Detect)</span>
+                        <select id="sensitivity" onchange="updateSensitivity()">
+                            <option value="40">เข้มงวด (40ms)</option>
+                            <option value="80" selected>ปกติ (80ms)</option>
+                            <option value="120">ละเอียดมาก (120ms)</option>
+                        </select>
+                    </label>
+                </div>
+                <div class="button-group">
+                    <button class="btn btn-soft" onclick="resetTest()">รีเซ็ตค่า</button>
+                    <button class="btn btn-primary" onclick="clearAll()">ล้างทั้งหมด</button>
+                </div>
+            </section>
+        </div>
+
+        <div id="notificationArea" class="notification-area"></div>
+
+        <section class="panel keyboard-container">
+            <div class="keyboard-scroll-wrapper">
+                <div class="keyboard" id="keyboard"></div>
+            </div>
+            
+            <div class="indicators">
+                <div class="indicator-item">
+                    <div class="dot normal"></div> <span>ปกติ</span>
+                </div>
+                <div class="indicator-item">
+                    <div class="dot active"></div> <span>กำลังกด</span>
+                </div>
+                <div class="indicator-item">
+                    <div class="dot tested"></div> <span>ผ่านแล้ว</span>
+                </div>
+                <div class="indicator-item">
+                    <div class="dot error"></div> <span>ปุ่มเบิ้ล/รวน</span>
+                </div>
+            </div>
+        </section>
+
+        <div class="bottom-grid">
+            <section class="panel log-section">
+                <h3 class="panel-title">📋 บันทึกความผิดปกติ (Error Log)</h3>
+                <div class="log-container" id="errorLog">
+                    <div class="empty-state">ยังไม่พบปุ่มเบิ้ลหรือกดเอง</div>
+                </div>
+            </section>
+
+            <section class="panel mouse-section">
+                <h3 class="panel-title">🖱️ เมาส์</h3>
+                <div class="mouse-tester">
+                    <div class="mouse-shape">
+                        <div class="mb-left" id="mouseLeftBtn">L</div>
+                        <div class="mb-middle" id="mouseMiddleBtn">
+                            <div class="wheel-visual" id="scrollWheel"></div>
+                        </div>
+                        <div class="mb-right" id="mouseRightBtn">R</div>
+                    </div>
+                    <div class="mouse-stats">
+                        <div class="ms-row">
+                            <span>คลิกซ้าย</span> <b id="leftClicks">0</b>
+                        </div>
+                        <div class="ms-row">
+                            <span>คลิกขวา</span> <b id="rightClicks">0</b>
+                        </div>
+                        <div class="ms-row">
+                            <span>Scroll</span> <b id="scrollDelta">0</b>
+                        </div>
+                    </div>
+                </div>
+                <div class="click-area" id="clickArea">
+                    <span class="click-hint">พื้นที่ทดสอบคลิก</span>
+                </div>
+            </section>
+        </div>
+        
+        <footer class="footer">
+            Cozy Hardware Tester © 2024
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
